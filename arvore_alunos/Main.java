@@ -26,6 +26,9 @@ public class Main {
         ar.retornaMaior(ar.raiz);
         System.out.println();
         System.out.println("---------------------------------");
-        ar.verificaAluno(ar.raiz, 10);
+        ar.removeAluno(ar.raiz, 6);
+        System.out.println();
+        System.out.println("---------------------------------");
+        ar.preOrdem(ar.raiz);
     }
 }

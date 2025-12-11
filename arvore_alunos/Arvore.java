@@ -34,8 +34,8 @@ public class Arvore {
         }
     }
 
-    public void preOrdem(No node){
-        if(node != null){
+    public void preOrdem(No node) {
+        if (node != null) {
             System.out.print(node.getAluno().getNome() + ", ");
             preOrdem(node.esquerda);
             preOrdem(node.direita);
@@ -69,24 +69,56 @@ public class Arvore {
 
     }
 
-    public void removeAuno(No node, int mat){
-        if(node.getAluno().getMatricula() < mat){
-            removeAuno(node.esquerda, mat);
-        }else if(node.getAluno().getMatricula() > mat){
-            removeAuno(node.direita, mat);
-        }else{
-            if(node.esquerda != null && node.direita != null){
-                
+    public No removeAluno(No node, int mat) {
+        if (node == null) {
+            return null;
+        }
+
+        if (mat < node.getAluno().getMatricula()) {
+            node.esquerda = removeAluno(node.esquerda, mat);
+        } else if (mat > node.getAluno().getMatricula()) {
+            node.direita = removeAluno(node.direita, mat);
+        } else {
+
+            if (node.esquerda != null && node.direita != null) {
+                try {
+
+                    No menor = minimo(node.direita);
+                    node.setAluno(menor.getAluno());
+                    node.direita = removeMinimo(node.direita);
+
+                } catch (Exception e) {
+                    // TODO: handle exception
+                }
+            } else {
+                if(node.esquerda != null){
+                    node = node.esquerda;
+                }else{
+                    node = node.direita;
+                }
             }
         }
+
+        return node;
     }
 
-    private No minimo(No node) throws Exception{
+    private No minimo(No node) throws Exception {
         if (node == null)
-            throw new Exception ("Raiz nula");
-        if (node.esquerda !=null)
+            throw new Exception("Raiz nula");
+        if (node.esquerda != null)
             return minimo(node.esquerda);
         else
             return node;
+    }
+
+    private No removeMinimo(No node) throws Exception {
+        if (node == null)
+            throw new Exception("Raiz nula");
+        else if (node.esquerda != null) {
+            node.esquerda = (removeMinimo(node.esquerda));
+            return node;
+        } else {
+            return node.direita;
+        }
     }
 }
